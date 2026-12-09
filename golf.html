@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Nolan Tanner, IS 201 Section 001 - From-scratch page (no Bootstrap) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nolan Tanner | Golf</title>
+    <link rel="stylesheet" href="css/golf.css">
+</head>
+<body>
+    <!-- Div 1: header, positioned across the top -->
+    <div class="header" id="top">
+        <div class="header-text">
+            <p class="eyebrow">Nolan Tanner</p>
+            <h1>On the Course</h1>
+        </div>
+        <div class="header-links">
+            <a href="index.html">My Resume</a>
+            <a href="quiz.html" class="gold-link">Sports Trivia Game</a>
+        </div>
+    </div>
+
+    <!-- Div 2: left menu, fixed so it stays while you scroll -->
+    <div class="left-menu">
+        <h2>On This Page</h2>
+        <a href="#story">My Golf Story</a>
+        <a href="#courses">Favorite Courses</a>
+        <a href="#tiger">Prime Tiger</a>
+        <a href="#photos">Photos</a>
+        <a href="#stats">PGA Tour Stats</a>
+        <a href="quiz.html" class="menu-button">Play Sports Trivia &rarr;</a>
+        <a href="index.html" class="menu-button outline">&larr; Back to Resume</a>
+    </div>
+
+    <!-- Div 3: main content -->
+    <div class="main-body">
+
+        <div class="card" id="story">
+            <h2>My Golf Story</h2>
+            <img class="float-photo" src="images/golf-hobble.jpeg" alt="Nolan lining up a tee shot at Hobble Creek">
+            <p>Golf has always been something my dad and I share. He's a big golfer, and growing up I had the chance to caddy for him at countless pro-ams around the country. Walking those courses next to him is where I fell in love with the game. I played golf right alongside baseball for years, and when my baseball career wrapped up after my senior season at Houston High School, golf became my sport. Nothing beats heading home and getting a round in with him.</p>
+            <p>I've carried that love with me to Utah. Some of my best friendships have been built over 18 holes, and I value the conversations and connections that happen out on the course. Golf rewards patience and a short memory: one bad hole never defines the round, and there's always a chance to get a little better on the next one.</p>
+            <div class="stat-row">
+                <div class="stat"><span class="stat-num">5</span><span class="stat-label">Favorite courses</span></div>
+                <div class="stat"><span class="stat-num">&infin;</span><span class="stat-label">Rounds with Dad</span></div>
+                <div class="stat"><span class="stat-num">1</span><span class="stat-label">GOAT: Tiger</span></div>
+            </div>
+        </div>
+
+        <div class="card" id="courses">
+            <h2>Favorite Courses</h2>
+            <ol>
+                <li>TPC Southwind, Memphis, TN
+                    <ul>
+                        <li>Home of the FedEx St. Jude Championship, a FedExCup Playoffs event</li>
+                        <li>Right next door to my hometown of Germantown</li>
+                    </ul>
+                </li>
+                <li>Detroit Golf Club, Detroit, MI
+                    <ul>
+                        <li>Home of the PGA Tour's Rocket Classic</li>
+                        <li>Caddied at the Rocket Classic Pro-Am</li>
+                    </ul>
+                </li>
+                <li>Utah County, UT
+                    <ul>
+                        <li>Hobble Creek, Springville: tree-lined canyon course with great fall views</li>
+                        <li>Gladstan, Payson: mountain views at the south end of Utah County</li>
+                    </ul>
+                </li>
+                <li>St. George, UT
+                    <ul>
+                        <li>Desert Color: desert golf with red rock views</li>
+                        <li>Perfect for winter rounds when Provo is snowed in</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="card" id="tiger">
+            <h2>Prime Tiger</h2>
+            <p>My favorite golfer has always been Tiger Woods, and prime Tiger especially. Nobody has ever been more locked in. When he walked onto the first tee on Sunday in that red shirt, everyone knew what was coming.</p>
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/G2AvRfxgpL4" title="Top 10: Tiger Woods Shots on the PGA TOUR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card" id="photos">
+            <h2>Photos</h2>
+            <div class="gallery">
+                <figure>
+                    <img src="images/golf-rocket.jpeg" alt="Nolan and a friend with a PGA Tour pro at the Rocket Classic pro-am">
+                    <figcaption>Caddying at the Rocket Classic Pro-Am</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gold-stgeorge.jpeg" alt="Nolan on the green with a putter in St. George">
+                    <figcaption>St. George, Utah</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/mom-golf.jpeg" alt="Nolan and his mom in a golf cart">
+                    <figcaption>A round with my mom</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="card" id="stats">
+            <h2>PGA Tour Stats (Interactive)</h2>
+            <p>Click any player in the season money list to see their stats, tournament record and strokes gained. Visualization by Will Courchene on Tableau Public, using Data Golf data.</p>
+            <div class="tableau-wrap">
+                <iframe src="https://public.tableau.com/views/PGATourInteractive/PlayerDash?:showVizHome=no&amp;:embed=y&amp;:toolbar=bottom" title="PGA Tour Interactive Tableau dashboard"></iframe>
+            </div>
+        </div>
+
+        <p class="back-top"><a href="#top">Back to top &uarr;</a></p>
+    </div>
+
+    <!-- Div 4: footer -->
+    <div class="footer">
+        &copy; 2026 Nolan Tanner | <a href="index.html">Resume</a> | <a href="quiz.html">Sports Trivia</a>
+    </div>
+</body>
+</html>
