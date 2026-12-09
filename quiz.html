@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Nolan Tanner, IS 201 Section 001 - AI-assisted web app: Sports Trivia -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nolan Tanner | Sports Trivia</title>
+    <style>
+        /* Nolan Tanner - Sports Trivia styles (BYU navy + gold) */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            background: radial-gradient(circle at top, #0b3f78 0%, #002e5d 55%, #001a36 100%);
+            color: #1f2a37;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 15px;
+        }
+        .top-links { width: 100%; max-width: 720px; margin-bottom: 15px; }
+        .top-links a { color: #c9a227; text-decoration: none; margin-right: 18px; font-weight: 700; }
+        .top-links a:hover { color: #ffffff; }
+        .app {
+            width: 100%;
+            max-width: 720px;
+            background: #ffffff;
+            border-radius: 14px;
+            border-top: 6px solid #c9a227;
+            box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+            padding: 32px;
+        }
+        .eyebrow { margin: 0; color: #c9a227; text-transform: uppercase; letter-spacing: 3px; font-size: 13px; font-weight: 800; }
+        h1 { margin: 4px 0 6px 0; color: #002e5d; font-family: Georgia, serif; font-size: 34px; }
+        .subtitle { color: #5b6b7a; margin-top: 0; }
+        .label { font-weight: 800; color: #002e5d; margin: 22px 0 10px 0; }
+        .hidden { display: none; }
+        .btn {
+            background: #002e5d;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 26px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+        .btn:hover { background: #c9a227; color: #002e5d; }
+        .btn.secondary { background: #eef2f7; color: #002e5d; }
+        .btn.secondary:hover { background: #dfe6ef; }
+        .options { display: flex; gap: 10px; flex-wrap: wrap; }
+        .options button {
+            flex: 1;
+            min-width: 135px;
+            padding: 13px;
+            border: 2px solid #dfe6ef;
+            background: #f7f9fb;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #5b6b7a;
+            text-align: left;
+        }
+        .options button strong { display: block; color: #002e5d; font-size: 17px; }
+        .options button .icon { font-size: 22px; display: block; margin-bottom: 4px; }
+        .options button:hover { border-color: #c9a227; }
+        .options button.selected { border-color: #002e5d; background: #eaf0f8; box-shadow: inset 0 -4px 0 #c9a227; }
+        .status { display: flex; justify-content: space-between; align-items: center; color: #5b6b7a; font-size: 14px; margin-bottom: 8px; }
+        .tag { background: #002e5d; color: #c9a227; padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: 12px; letter-spacing: 1px; }
+        .progress { height: 8px; background: #eef2f7; border-radius: 4px; overflow: hidden; margin-bottom: 18px; }
+        .progress-bar { height: 100%; width: 0; background: #c9a227; transition: width 0.3s; }
+        .timer { font-weight: 800; color: #002e5d; min-width: 40px; text-align: right; }
+        .timer.low { color: #c0392b; }
+        .streak { color: #b08a1e; font-weight: 800; margin-bottom: 8px; }
+        .question { font-size: 21px; font-weight: 700; margin-bottom: 18px; color: #002e5d; }
+        .choices button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border: 2px solid #dfe6ef;
+            border-radius: 10px;
+            background: #ffffff;
+            font-size: 16px;
+            color: #1f2a37;
+            cursor: pointer;
+        }
+        .choices button:hover:not(:disabled) { border-color: #002e5d; background: #f3f7fc; }
+        .choices button:disabled { color: #1f2a37; cursor: default; }
+        .choices button.correct { border-color: #2e8b57; background: #e6f5ec; }
+        .choices button.wrong { border-color: #c0392b; background: #fbeaea; }
+        .explain { background: #fbf6e6; border-left: 4px solid #c9a227; padding: 12px 15px; border-radius: 6px; margin: 10px 0 0 0; }
+        .score-big { font-size: 64px; font-weight: 800; color: #002e5d; margin: 6px 0 0 0; font-family: Georgia, serif; }
+        .rank { font-size: 24px; font-weight: 800; color: #c9a227; margin: 4px 0 12px 0; }
+        .best { color: #5b6b7a; font-size: 14px; }
+        .review { margin-top: 20px; }
+        .review-item { border-bottom: 1px solid #eef2f7; padding: 10px 0; font-size: 15px; }
+        .review-item .ok { color: #2e8b57; font-weight: 700; }
+        .review-item .no { color: #c0392b; font-weight: 700; }
+        .buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        footer { color: #9fb3c8; font-size: 13px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="top-links">
+        <a href="golf.html">&larr; Back to My Golf Page</a>
+        <a href="index.html">My Resume</a>
+    </div>
+
+    <div class="app">
+        <!-- Start screen -->
+        <div id="start-screen">
+            <p class="eyebrow">Nolan Tanner's</p>
+            <h1>Sunday Red Sports Trivia</h1>
+            <p class="subtitle">MLB, NFL and college football. Pick a sport, pick a level, and see if you're a hall of famer or still riding the bench.</p>
+            <p class="label">1. Pick your sport</p>
+            <div class="options" id="sports">
+                <button data-sport="all" class="selected"><span class="icon">&#127942;</span><strong>All Sports</strong>Mixed bag</button>
+                <button data-sport="mlb"><span class="icon">&#9918;</span><strong>MLB</strong>Baseball</button>
+                <button data-sport="nfl"><span class="icon">&#127944;</span><strong>NFL</strong>Pro football</button>
+                <button data-sport="cfb"><span class="icon">&#127891;</span><strong>College FB</strong>Saturdays</button>
+            </div>
+            <p class="label">2. Pick your level</p>
+            <div class="options" id="levels">
+                <button data-level="rookie" class="selected"><strong>Rookie</strong>8 questions, 30 sec</button>
+                <button data-level="starter"><strong>Starter</strong>10 questions, 20 sec</button>
+                <button data-level="allstar"><strong>All-Star</strong>10 questions, 10 sec</button>
+            </div>
+            <button class="btn" id="start-btn">Start Game</button>
+            <p class="best" id="best-score"></p>
+        </div>
+
+        <!-- Question screen -->
+        <div id="quiz-screen" class="hidden">
+            <div class="status">
+                <span id="q-count">Question 1 of 8</span>
+                <span class="tag" id="q-sport">MLB</span>
+                <span>Score: <strong id="score">0</strong></span>
+                <span class="timer" id="timer">30s</span>
+            </div>
+            <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+            <div class="streak hidden" id="streak"></div>
+            <div class="question" id="question"></div>
+            <div class="choices" id="choices"></div>
+            <div class="explain hidden" id="explain"></div>
+            <button class="btn hidden" id="next-btn">Next Question</button>
+        </div>
+
+        <!-- Results screen -->
+        <div id="result-screen" class="hidden">
+            <p class="eyebrow">Final Score</p>
+            <p class="score-big" id="final-score"></p>
+            <p class="rank" id="rank"></p>
+            <p id="rank-msg"></p>
+            <p class="best" id="best-after"></p>
+            <div class="buttons">
+                <button class="btn" id="again-btn">Play Again</button>
+                <button class="btn secondary" id="review-btn">Review My Answers</button>
+            </div>
+            <div class="review hidden" id="review"></div>
+        </div>
+    </div>
+
+    <footer>Built by Nolan Tanner with help from AI, then customized | IS 201</footer>
+
+    <script>
+        // Question bank by sport: q = question, c = choices, a = index of the correct choice, e = explanation
+        const BANK = {
+            mlb: [
+                { q: "Who holds MLB's career home run record?", c: ["Hank Aaron", "Babe Ruth", "Barry Bonds", "Albert Pujols"], a: 2, e: "Barry Bonds finished his career with 762 home runs." },
+                { q: "The Detroit Tigers won the World Series in which of these years?", c: ["1984", "1995", "2006", "2012"], a: 0, e: "The 1984 Tigers started 35-5 and beat the Padres in the World Series. They lost the Series in 2006 and 2012." },
+                { q: "How far apart are the bases in MLB?", c: ["80 feet", "90 feet", "100 feet", "60 feet, 6 inches"], a: 1, e: "Bases are 90 feet apart. 60 feet, 6 inches is the distance from the mound to home plate." },
+                { q: "Which franchise has won the most World Series titles?", c: ["Los Angeles Dodgers", "St. Louis Cardinals", "Boston Red Sox", "New York Yankees"], a: 3, e: "The Yankees have 27 championships, the most in MLB history." },
+                { q: "Which pitcher has the most career wins in MLB history?", c: ["Cy Young", "Walter Johnson", "Nolan Ryan", "Greg Maddux"], a: 0, e: "Cy Young won 511 games. The award for the best pitcher in each league is named after him." },
+                { q: "In 1947, Jackie Robinson broke MLB's color barrier with which team?", c: ["New York Giants", "Brooklyn Dodgers", "Chicago Cubs", "Philadelphia Athletics"], a: 1, e: "Robinson debuted for the Brooklyn Dodgers on April 15, 1947. Every player now wears 42 on that date." },
+                { q: "What is a 'perfect game'?", c: ["A shutout with 10+ strikeouts", "No batter reaches base for the whole game", "No errors by either team", "A complete game in under 100 pitches"], a: 1, e: "A perfect game means 27 up, 27 down: no hits, walks, hit batters or errors that let a runner reach." },
+                { q: "Cal Ripken Jr. famously holds the record for most consecutive games played. How many?", c: ["1,845", "2,130", "2,632", "3,011"], a: 2, e: "Ripken played 2,632 straight games, passing Lou Gehrig's 2,130." },
+                { q: "What is the home ballpark of the Boston Red Sox?", c: ["Wrigley Field", "Fenway Park", "Camden Yards", "Comerica Park"], a: 1, e: "Fenway Park opened in 1912 and is home to the Green Monster." },
+                { q: "How many outs does a team get in a regulation 9-inning game?", c: ["18", "24", "27", "36"], a: 2, e: "Three outs per inning times nine innings is 27." }
+            ],
+            nfl: [
+                { q: "Which quarterback has won the most Super Bowls?", c: ["Joe Montana", "Tom Brady", "Patrick Mahomes", "Terry Bradshaw"], a: 1, e: "Tom Brady won 7: six with the Patriots and one with the Buccaneers." },
+                { q: "Barry Sanders spent his entire NFL career with which team?", c: ["Detroit Lions", "Chicago Bears", "Dallas Cowboys", "Kansas City Chiefs"], a: 0, e: "Sanders played all 10 seasons in Detroit and retired with over 15,000 rushing yards." },
+                { q: "Which team had the NFL's only perfect season, including the Super Bowl?", c: ["1985 Chicago Bears", "2007 New England Patriots", "1972 Miami Dolphins", "1989 San Francisco 49ers"], a: 2, e: "The 1972 Dolphins went 17-0. The 2007 Patriots were 18-0 before losing the Super Bowl." },
+                { q: "How many points is a safety worth?", c: ["1", "2", "3", "6"], a: 1, e: "A safety is worth 2 points, and the scoring team also gets the ball back on a free kick." },
+                { q: "Who won Super Bowl I?", c: ["Kansas City Chiefs", "Green Bay Packers", "New York Jets", "Baltimore Colts"], a: 1, e: "Vince Lombardi's Packers beat the Chiefs. The trophy is now named after Lombardi." },
+                { q: "Who is the NFL's all-time career rushing leader?", c: ["Walter Payton", "Barry Sanders", "Emmitt Smith", "Adrian Peterson"], a: 2, e: "Emmitt Smith ran for 18,355 yards, mostly with the Cowboys." },
+                { q: "Before moving to Tennessee, the Titans were known as the:", c: ["Houston Oilers", "St. Louis Cardinals", "Baltimore Colts", "Los Angeles Raiders"], a: 0, e: "The Houston Oilers moved to Tennessee in 1997 and became the Titans in 1999." },
+                { q: "What is the name of the Detroit Lions' home stadium?", c: ["Soldier Field", "Lambeau Field", "Ford Field", "Lucas Oil Stadium"], a: 2, e: "Ford Field has been home to the Lions since 2002." },
+                { q: "How many players does each team have on the field at once?", c: ["9", "10", "11", "12"], a: 2, e: "Eleven per side. A 12th player draws a penalty." },
+                { q: "How long is an NFL field from goal line to goal line?", c: ["90 yards", "100 yards", "110 yards", "120 yards"], a: 1, e: "100 yards between goal lines, plus two 10-yard end zones for 120 total." }
+            ],
+            cfb: [
+                { q: "In what year did BYU win the college football national championship?", c: ["1980", "1984", "1990", "1996"], a: 1, e: "BYU finished 13-0 in 1984 and was named national champion." },
+                { q: "Which BYU quarterback won the Heisman Trophy in 1990?", c: ["Steve Young", "Jim McMahon", "Ty Detmer", "Zach Wilson"], a: 2, e: "Ty Detmer won the 1990 Heisman and set dozens of NCAA passing records." },
+                { q: "BYU's stadium is named after which legendary coach?", c: ["LaVell Edwards", "Bronco Mendenhall", "Kalani Sitake", "Gary Crowton"], a: 0, e: "LaVell Edwards coached BYU for 29 seasons, including the 1984 title team." },
+                { q: "Which conference did BYU join in 2023?", c: ["Pac-12", "Mountain West", "Big Ten", "Big 12"], a: 3, e: "BYU moved from independence into the Big 12 in 2023." },
+                { q: "What is Notre Dame's nickname?", c: ["Golden Bears", "Fighting Irish", "Crimson Tide", "Golden Domers"], a: 1, e: "The Fighting Irish play under the famous Golden Dome in South Bend." },
+                { q: "'The Game' is the rivalry between Michigan and which school?", c: ["Michigan State", "Notre Dame", "Ohio State", "Penn State"], a: 2, e: "Michigan vs. Ohio State is one of the biggest rivalries in all of sports." },
+                { q: "The Iron Bowl is played between Auburn and:", c: ["Alabama", "Georgia", "LSU", "Tennessee"], a: 0, e: "Alabama and Auburn play the Iron Bowl, usually on Thanksgiving weekend." },
+                { q: "Which coach led Alabama to six national titles from 2009 to 2020?", c: ["Urban Meyer", "Nick Saban", "Kirby Smart", "Dabo Swinney"], a: 1, e: "Nick Saban won six titles at Alabama and seven total, counting one at LSU." },
+                { q: "What is the name of the Tennessee Volunteers' stadium?", c: ["Neyland Stadium", "Bryant-Denny Stadium", "Sanford Stadium", "Kyle Field"], a: 0, e: "Neyland Stadium in Knoxville holds over 100,000 fans." },
+                { q: "Michigan Stadium is better known by what nickname?", c: ["The Swamp", "Death Valley", "The Big House", "The Horseshoe"], a: 2, e: "The Big House is the largest stadium in the country." }
+            ]
+        };
+        const SPORT_NAMES = { mlb: "MLB", nfl: "NFL", cfb: "COLLEGE FB" };
+
+        const LEVELS = {
+            rookie:  { count: 8,  seconds: 30 },
+            starter: { count: 10, seconds: 20 },
+            allstar: { count: 10, seconds: 10 }
+        };
+
+        let sport = "all";
+        let level = "rookie";
+        let quiz = [];
+        let index = 0;
+        let score = 0;
+        let streak = 0;
+        let answers = [];
+        let timerId = null;
+        let timeLeft = 0;
+
+        const $ = (id) => document.getElementById(id);
+
+        // Best scores are saved in this browser (try/catch in case storage is blocked)
+        function key() { return "trivia-best-" + sport + "-" + level; }
+        function getBest() { try { return Number(localStorage.getItem(key())) || 0; } catch (e) { return 0; } }
+        function setBest(v) { try { localStorage.setItem(key(), v); } catch (e) {} }
+        function showBest() {
+            const b = getBest();
+            $("best-score").textContent = b ? "Your best here: " + b + " / " + LEVELS[level].count : "";
+        }
+
+        // Make a group of option buttons act like a single choice
+        function setupOptions(groupId, onPick) {
+            document.querySelectorAll("#" + groupId + " button").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll("#" + groupId + " button").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    onPick(btn);
+                    showBest();
+                });
+            });
+        }
+        setupOptions("sports", btn => sport = btn.dataset.sport);
+        setupOptions("levels", btn => level = btn.dataset.level);
+
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function buildPool() {
+            const sports = sport === "all" ? ["mlb", "nfl", "cfb"] : [sport];
+            let pool = [];
+            sports.forEach(s => BANK[s].forEach(item => pool.push(Object.assign({ sport: s }, item))));
+            return shuffle(pool).slice(0, LEVELS[level].count);
+        }
+
+        function startQuiz() {
+            quiz = buildPool();
+            index = 0; score = 0; streak = 0; answers = [];
+            $("start-screen").classList.add("hidden");
+            $("result-screen").classList.add("hidden");
+            $("review").classList.add("hidden");
+            $("quiz-screen").classList.remove("hidden");
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const item = quiz[index];
+            $("q-count").textContent = "Question " + (index + 1) + " of " + quiz.length;
+            $("q-sport").textContent = SPORT_NAMES[item.sport];
+            $("score").textContent = score;
+            $("progress-bar").style.width = (index / quiz.length * 100) + "%";
+            $("question").textContent = item.q;
+            $("explain").classList.add("hidden");
+            $("next-btn").classList.add("hidden");
+
+            const order = shuffle(item.c.map((text, i) => ({ text, i })));
+            const box = $("choices");
+            box.innerHTML = "";
+            order.forEach(opt => {
+                const b = document.createElement("button");
+                b.textContent = opt.text;
+                b.dataset.correct = opt.i === item.a ? "yes" : "no";
+                b.addEventListener("click", () => choose(b, opt.i));
+                box.appendChild(b);
+            });
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerId);
+            timeLeft = LEVELS[level].seconds;
+            updateTimer();
+            timerId = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                if (timeLeft <= 0) { clearInterval(timerId); choose(null, -1); }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            $("timer").textContent = timeLeft + "s";
+            $("timer").classList.toggle("low", timeLeft <= 5);
+        }
+
+        function choose(button, picked) {
+            clearInterval(timerId);
+            const item = quiz[index];
+            const right = picked === item.a;
+            if (right) { score++; streak++; } else { streak = 0; }
+            answers.push({ q: item.q, picked: picked >= 0 ? item.c[picked] : "(ran out of time)", correct: item.c[item.a], right });
+
+            document.querySelectorAll("#choices button").forEach(b => {
+                b.disabled = true;
+                if (b.dataset.correct === "yes") b.classList.add("correct");
+            });
+            if (button && !right) button.classList.add("wrong");
+
+            $("score").textContent = score;
+            $("streak").textContent = streak >= 3 ? "\u{1F525} " + streak + " in a row!" : "";
+            $("streak").classList.toggle("hidden", streak < 3);
+            $("explain").innerHTML = (right ? "<strong>Correct!</strong> " : (picked < 0 ? "<strong>Time's up.</strong> " : "<strong>Not quite.</strong> ")) + item.e;
+            $("explain").classList.remove("hidden");
+            $("next-btn").textContent = index === quiz.length - 1 ? "See Final Score" : "Next Question";
+            $("next-btn").classList.remove("hidden");
+        }
+
+        function next() {
+            index++;
+            if (index < quiz.length) showQuestion();
+            else showResults();
+        }
+
+        function showResults() {
+            $("progress-bar").style.width = "100%";
+            $("quiz-screen").classList.add("hidden");
+            $("result-screen").classList.remove("hidden");
+            const pct = score / quiz.length;
+            $("final-score").textContent = score + " / " + quiz.length;
+
+            let rank, msg;
+            if (pct === 1)       { rank = "Hall of Famer"; msg = "Perfect game. Prime Tiger in Sunday red levels of locked in."; }
+            else if (pct >= 0.8) { rank = "All-Pro"; msg = "You really know your stuff. One more rep and you're in Canton."; }
+            else if (pct >= 0.6) { rank = "Starter"; msg = "Solid game. Check the review and run it back."; }
+            else if (pct >= 0.4) { rank = "Backup"; msg = "You're on the roster. Time to hit the film room."; }
+            else                 { rank = "Riding the Bench"; msg = "Everybody starts somewhere. Hit Play Again."; }
+            $("rank").textContent = rank;
+            $("rank-msg").textContent = msg;
+
+            const best = getBest();
+            if (score > best) { setBest(score); $("best-after").textContent = "New personal best!"; }
+            else { $("best-after").textContent = "Your best here: " + best + " / " + quiz.length; }
+
+            $("review").innerHTML = answers.map((a, i) =>
+                '<div class="review-item"><strong>' + (i + 1) + ". " + a.q + "</strong><br>" +
+                (a.right ? '<span class="ok">Correct:</span> ' + a.correct
+                         : '<span class="no">Your answer:</span> ' + a.picked + '<br><span class="ok">Correct:</span> ' + a.correct) +
+                "</div>"
+            ).join("");
+        }
+
+        $("start-btn").addEventListener("click", startQuiz);
+        $("next-btn").addEventListener("click", next);
+        $("again-btn").addEventListener("click", () => {
+            $("result-screen").classList.add("hidden");
+            $("start-screen").classList.remove("hidden");
+            showBest();
+        });
+        $("review-btn").addEventListener("click", () => $("review").classList.toggle("hidden"));
+        showBest();
+    </script>
+</body>
+</html>
