@@ -1,0 +1,338 @@
+/* Nolan Tanner - stylesheet for the from-scratch golf page ("Custom CSS 2") */
+/* Colors: BYU navy #002e5d and gold #c9a227 */
+
+/* Page background, font family and font color */
+body {
+    margin: 0;
+    background-color: #f2f4f7;
+    background-image: linear-gradient(180deg, #dde3ec 0px, #f2f4f7 400px);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #1f2a37;
+    line-height: 1.65;
+}
+
+h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #002e5d;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 26px;
+    border-bottom: 3px solid #c9a227;
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+a {
+    color: #002e5d;
+    font-weight: 600;
+}
+
+a:hover {
+    color: #c9a227;
+}
+
+/* Div 1: header, positioned absolutely across the top */
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background-color: #002e5d;
+    border-bottom: 5px solid #c9a227;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+.header .eyebrow {
+    margin: 0;
+    color: #c9a227;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.header h1 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 40px;
+}
+
+.header-links a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 22px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+}
+
+.header-links a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.header-links .gold-link {
+    background-color: #c9a227;
+    border-color: #c9a227;
+    color: #002e5d;
+}
+
+.header-links .gold-link:hover {
+    background-color: #ffffff;
+    color: #002e5d;
+}
+
+/* Div 2: left menu, fixed so it stays on screen while scrolling */
+.left-menu {
+    position: fixed;
+    top: 150px;
+    left: 25px;
+    width: 200px;
+    background-color: #ffffff;
+    border-top: 5px solid #002e5d;
+    border-radius: 6px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(0, 46, 93, 0.12);
+    z-index: 1;
+}
+
+.left-menu h2 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: none;
+    color: #c9a227;
+    margin-bottom: 8px;
+}
+
+.left-menu a {
+    display: block;
+    padding: 7px 0 7px 10px;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+}
+
+.left-menu a:hover {
+    border-left-color: #c9a227;
+    color: #002e5d;
+    background-color: #f2f4f7;
+}
+
+.left-menu .menu-button {
+    margin-top: 12px;
+    padding: 9px;
+    background-color: #002e5d;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 4px;
+    border-left: none;
+}
+
+.left-menu .menu-button:hover {
+    background-color: #c9a227;
+    color: #002e5d;
+}
+
+.left-menu .menu-button.outline {
+    margin-top: 8px;
+    background-color: #ffffff;
+    color: #002e5d;
+    border: 1px solid #002e5d;
+}
+
+/* Div 3: main body, positioned relative to sit right of the menu and below the header */
+.main-body {
+    position: relative;
+    top: 150px;
+    margin-left: 260px;
+    margin-right: 40px;
+    max-width: 920px;
+    padding-bottom: 60px;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 26px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 14px rgba(0, 46, 93, 0.08);
+    overflow: hidden;
+}
+
+/* Photo that floats to the right of the text */
+.float-photo {
+    float: right;
+    width: 230px;
+    height: 300px;
+    object-fit: cover;
+    margin: 0 0 12px 24px;
+    border-radius: 6px;
+    border: 4px solid #c9a227;
+}
+
+/* Quick stats row */
+.stat-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.stat {
+    flex: 1;
+    background-color: #002e5d;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+}
+
+.stat-num {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    color: #c9a227;
+}
+
+.stat-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Nested list styling */
+ol {
+    padding-left: 22px;
+}
+
+ol > li {
+    font-weight: 700;
+    color: #002e5d;
+    margin-bottom: 12px;
+}
+
+ol ul {
+    list-style: square;
+}
+
+ol ul li {
+    font-weight: normal;
+    color: #1f2a37;
+    margin-bottom: 2px;
+}
+
+ol ul li::marker {
+    color: #c9a227;
+}
+
+/* Photo gallery */
+.gallery {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.gallery figure {
+    flex: 1;
+    min-width: 180px;
+    margin: 0;
+    text-align: center;
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.gallery figcaption {
+    font-size: 14px;
+    color: #5b6b7a;
+    margin-top: 6px;
+}
+
+/* YouTube and Tableau embeds */
+.video-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+}
+
+.video-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 6px;
+}
+
+.tableau-wrap iframe {
+    width: 100%;
+    height: 820px;
+    border: 1px solid #dde3ec;
+    border-radius: 6px;
+}
+
+.back-top {
+    text-align: center;
+}
+
+/* Div 4: footer */
+.footer {
+    position: relative;
+    top: 150px;
+    margin-left: 260px;
+    padding: 20px 0 40px 0;
+    font-size: 13px;
+    color: #5b6b7a;
+}
+
+/* On phones, stack everything instead of positioning side by side */
+@media (max-width: 860px) {
+    .header {
+        position: relative;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 20px;
+    }
+    .header-links {
+        margin-top: 12px;
+    }
+    .header-links a {
+        margin: 0 8px 0 0;
+        display: inline-block;
+    }
+    .left-menu {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: auto;
+        margin: 15px;
+    }
+    .main-body,
+    .footer {
+        top: 0;
+        margin: 0 15px;
+    }
+    .float-photo {
+        float: none;
+        width: 100%;
+        margin: 0 0 12px 0;
+    }
+    .stat-row {
+        flex-direction: column;
+    }
+    .tableau-wrap iframe {
+        height: 600px;
+    }
+}
