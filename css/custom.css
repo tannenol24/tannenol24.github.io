@@ -1,0 +1,93 @@
+/* Nolan Tanner - custom stylesheet for the Bootstrap theme ("Custom CSS 1") */
+/* Changes the theme's orange to BYU navy with gold accents */
+
+:root {
+    --bs-primary: #002e5d;
+    --bs-primary-rgb: 0, 46, 93;
+    --bs-link-color: #002e5d;
+    --bs-link-hover-color: #b08a1e;
+}
+
+/* Sidebar and accent colors */
+.bg-primary {
+    background-color: #002e5d !important;
+}
+
+.text-primary {
+    color: #b08a1e !important;
+}
+
+/* Gold accents on the sidebar links */
+#sideNav .navbar-nav .nav-item .nav-link:hover,
+#sideNav .navbar-nav .nav-item .nav-link.active {
+    color: #c9a227;
+}
+
+/* Gold underline under each section heading */
+.resume-section h2 {
+    display: inline-block;
+    border-bottom: 4px solid #c9a227;
+    padding-bottom: 6px;
+}
+
+.resume-section h3 {
+    color: #002e5d;
+}
+
+a {
+    color: #002e5d;
+}
+
+a:hover {
+    color: #b08a1e;
+}
+
+/* Headshot: gold border around my profile picture */
+#sideNav .navbar-brand .img-profile {
+    width: 10rem;
+    height: 10rem;
+    object-fit: cover;
+    border: 0.5rem solid #c9a227;
+}
+
+/* Separates the links to my other pages from the resume links */
+#sideNav .nav-divider {
+    margin-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 0.75rem;
+}
+
+/* Social icons in navy */
+.social-icons .social-icon {
+    background-color: #002e5d;
+}
+
+.social-icons .social-icon:hover {
+    background-color: #c9a227;
+}
+
+/* Resume bullet points */
+.resume-bullets {
+    padding-left: 1.1rem;
+    margin-bottom: 0;
+}
+
+.resume-bullets li {
+    margin-bottom: 0.35rem;
+}
+
+/* Row of photos in the Interests section */
+.photo-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.photo-row img {
+    width: 31%;
+    min-width: 180px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
